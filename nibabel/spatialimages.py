@@ -373,7 +373,7 @@ class SpatialFirstSlicer(ty.Generic[SpatialImgT]):
 
         if not spatial_axes_first(img):
             raise ValueError(
-                'Cannot predict position of spatial axes for image type {img.__class__.__name__}'
+                f'Cannot predict position of spatial axes for image type {img.__class__.__name__}'
             )
         self.img = img
 

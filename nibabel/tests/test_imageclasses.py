@@ -4,6 +4,7 @@ from os.path import dirname
 from os.path import join as pjoin
 
 import numpy as np
+import pytest
 
 import nibabel as nib
 from nibabel.analyze import AnalyzeImage
@@ -42,3 +43,9 @@ def test_spatial_axes_first():
         img = nib.load(pjoin(DATA_DIR, fname))
         assert len(img.shape) == 4
         assert not spatial_axes_first(img)
+
+
+def test_slicer_error_names_image_class():
+    img = nib.load(pjoin(DATA_DIR, 'minc1_4d.mnc'))
+    with pytest.raises(ValueError, match='image type Minc1Image'):
+        img.slicer
